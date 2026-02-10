@@ -69,19 +69,19 @@ export default function DateRangePicker() {
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <div className="flex items-center gap-3 border rounded px-3 py-2">
-        <div className="flex flex-col items-start">
+      <div className="inline-flex items-stretch border rounded-sm overflow-hidden">
+        <div className="flex flex-col items-start justify-center px-4 py-2">
           <span className="text-xs text-muted-foreground">{displayText}</span>
           <span className="text-sm font-medium">{presetLabel}</span>
         </div>
-        <Separator orientation="vertical" className="h-8 mx-2" />
+        <Separator orientation="vertical" className="h-auto" />
         <PopoverTrigger asChild>
           <Button
             variant="ghost"
             size="sm"
-            className="px-2"
+            className="px-3 rounded-none h-auto hover:bg-secondary/50"
           >
-            <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />
+            <ChevronDown className="w-4 h-4 text-muted-foreground" />
           </Button>
         </PopoverTrigger>
       </div>

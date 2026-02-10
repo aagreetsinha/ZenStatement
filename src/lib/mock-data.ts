@@ -32,9 +32,9 @@ export const OVERVIEW_FILES: FileRecord[] = [
   { id: "f26", fileName: "PF/ESI Remittance", status: "uploaded", dueDate: "31 Jan 2026", daysInfo: "On time", uploadDate: "31 Jan 2026, 15:30", uploadedBy: "Amit G." },
   { id: "f27", fileName: "Professional Tax Receipt", status: "uploaded", dueDate: "31 Jan 2026", daysInfo: "On time", uploadDate: "31 Jan 2026, 14:00", uploadedBy: "Priya S." },
   // Not Required (3)
-  { id: "f28", fileName: "Quarterly Audit Report", status: "not_required", dueDate: "10 Feb 2026", daysInfo: "" },
-  { id: "f29", fileName: "Expense Ledger", status: "not_required", dueDate: "12 Feb 2026", daysInfo: "" },
-  { id: "f30", fileName: "Interim Dividend Docs", status: "not_required", dueDate: "15 Feb 2026", daysInfo: "" },
+  { id: "f28", fileName: "Quarterly Audit Report", status: "not_required", dueDate: "10 Feb 2026", daysInfo: "", reason: "Audit postponed to Q2 per CFO approval" },
+  { id: "f29", fileName: "Expense Ledger", status: "not_required", dueDate: "12 Feb 2026", daysInfo: "", reason: "No expenses this cycle" },
+  { id: "f30", fileName: "Interim Dividend Docs", status: "not_required", dueDate: "15 Feb 2026", daysInfo: "", reason: "Board decided to skip interim dividend" },
 ];
 
 export const HISTORY_RECORDS: HistoryRecord[] = [

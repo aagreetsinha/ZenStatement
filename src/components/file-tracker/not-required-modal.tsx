@@ -18,7 +18,7 @@ interface NotRequiredModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   file: FileRecord | null;
-  onConfirm: (file: FileRecord) => void;
+  onConfirm: (file: FileRecord, reason: string) => void;
 }
 
 export default function NotRequiredModal({
@@ -31,7 +31,7 @@ export default function NotRequiredModal({
 
   const handleConfirm = () => {
     if (!file) return;
-    onConfirm(file);
+    onConfirm(file, reason);
     onOpenChange(false);
     setReason("");
     toast(

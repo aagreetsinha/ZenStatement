@@ -53,10 +53,10 @@ export default function SummaryCards({
             key={card.statusKey}
             onClick={() => onFilterChange(card.statusKey)}
             className={cn(
-              "cursor-pointer transition-all hover:shadow-sm",
+              "cursor-pointer transition-all",
               isActive
-                ? "border-2 border-dashed border-teal-600 shadow-sm"
-                : "border"
+                ? "border-2 border-teal-600 shadow-md"
+                : "border shadow-none"
             )}
           >
             <CardContent className="p-0">

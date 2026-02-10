@@ -34,8 +34,8 @@ export default function Sidebar() {
   return (
     <aside className="fixed left-0 top-0 h-screen w-[220px] bg-white border-r border-border flex flex-col z-40">
       {/* Logo */}
-      <div className="flex items-center gap-2 px-4 py-5">
-        <Image src="/zen-logo.svg" alt="Zen Settlement" width={24} height={24} />
+      <div className="flex items-center gap-2 px-4 py-4">
+        <Image src="/zen-logo-full.svg" alt="Zen Settlement" width={140} height={32} />
       </div>
 
       {/* Navigation */}

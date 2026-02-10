@@ -8,6 +8,7 @@ import SummaryCards from "./summary-cards";
 import StatusBadge from "./status-badge";
 import UploadModal from "./upload-modal";
 import NotRequiredModal from "./not-required-modal";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -19,14 +20,21 @@ import {
 import { Separator } from "@/components/ui/separator";
 import {
   ChevronDown,
+  ChevronLeft,
   ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
   ChevronsUpDown,
   Upload,
   Ban,
+  Eye,
+  Download,
+  Check,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const STATUS_ORDER: FileStatus[] = ["overdue", "pending", "uploaded", "not_required"];
+const ROWS_PER_PAGE_OPTIONS = [10, 20, 50];
 
 export default function OverviewTab() {
   const [files, setFiles] = useState<FileRecord[]>([...OVERVIEW_FILES]);
@@ -41,6 +49,8 @@ export default function OverviewTab() {
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
   const [notRequiredModalOpen, setNotRequiredModalOpen] = useState(false);
   const [selectedFile, setSelectedFile] = useState<FileRecord | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
 
   // Compute summary from live file state
   const summaryData = [
@@ -63,8 +73,37 @@ export default function OverviewTab() {
       ? STATUS_ORDER
       : STATUS_ORDER.filter((s) => s === activeFilter);
 
+  // Total visible files for pagination
+  const totalVisibleFiles = visibleStatuses.reduce(
+    (sum, status) => sum + groupedFiles[status].length,
+    0
+  );
+  const totalPages = Math.max(1, Math.ceil(totalVisibleFiles / rowsPerPage));
+
   const toggleGroup = (status: string) => {
     setExpandedGroups((prev) => ({ ...prev, [status]: !prev[status] }));
+  };
+
+  const handleFilterChange = (statusKey: string) => {
+    setActiveFilter(statusKey);
+    setCurrentPage(1);
+    // Open the matching group when clicking a card
+    if (statusKey !== "all") {
+      setExpandedGroups((prev) => {
+        const next: Record<string, boolean> = {};
+        STATUS_ORDER.forEach((s) => {
+          next[s] = s === statusKey;
+        });
+        return next;
+      });
+    } else {
+      setExpandedGroups({
+        overdue: true,
+        pending: true,
+        uploaded: false,
+        not_required: false,
+      });
+    }
   };
 
   const handleUpload = (file: FileRecord) => {
@@ -87,10 +126,18 @@ export default function OverviewTab() {
     );
   };
 
-  const handleNotRequiredConfirm = (file: FileRecord) => {
+  const handleNotRequiredConfirm = (file: FileRecord, reason: string) => {
     setFiles((prev) =>
       prev.map((f) =>
-        f.id === file.id ? { ...f, status: "not_required" as FileStatus } : f
+        f.id === file.id ? { ...f, status: "not_required" as FileStatus, reason } : f
+      )
+    );
+  };
+
+  const handleMarkRequired = (file: FileRecord) => {
+    setFiles((prev) =>
+      prev.map((f) =>
+        f.id === file.id ? { ...f, status: "pending" as FileStatus, reason: undefined, daysInfo: "Restored" } : f
       )
     );
   };
@@ -121,7 +168,7 @@ export default function OverviewTab() {
       <SummaryCards
         data={summaryData}
         activeFilter={activeFilter}
-        onFilterChange={setActiveFilter}
+        onFilterChange={handleFilterChange}
       />
 
       {/* Sort Control */}
@@ -148,8 +195,8 @@ export default function OverviewTab() {
 
       <Separator />
 
-      {/* Grouped File Table */}
-      <div className="rounded-md border overflow-hidden">
+      {/* Grouped File Table - no outer border */}
+      <div className="overflow-hidden">
         {/* Table Header */}
         <div className="grid grid-cols-[1fr_150px_200px_280px] bg-secondary/50 border-b">
           <div className="px-4 py-3 flex items-center gap-1">
@@ -190,15 +237,17 @@ export default function OverviewTab() {
                 ) : (
                   <ChevronRight className="w-4 h-4 text-muted-foreground" />
                 )}
-                <span
+                <Badge
+                  variant="secondary"
                   className={cn(
-                    "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold",
+                    "rounded-sm text-xs font-semibold border",
                     config.bgColor,
-                    config.textColor
+                    config.textColor,
+                    config.borderColor
                   )}
                 >
-                  {config.label}
-                </span>
+                  {config.label} ({groupFiles.length})
+                </Badge>
               </button>
 
               {/* Group Rows */}
@@ -208,11 +257,11 @@ export default function OverviewTab() {
                     key={file.id}
                     className="grid grid-cols-[1fr_150px_200px_280px] border-b hover:bg-secondary/20 transition-colors"
                   >
-                    <div className="px-4 py-3 flex flex-col justify-center">
+                    <div className="px-4 py-3 pl-12 flex flex-col justify-center">
                       <span className="text-sm">{file.fileName}</span>
-                      {file.status === "not_required" && file.daysInfo && (
+                      {file.status === "not_required" && file.reason && (
                         <span className="text-xs text-muted-foreground mt-0.5">
-                          {file.daysInfo}
+                          Reason: &quot;{file.reason}&quot;
                         </span>
                       )}
                     </div>
@@ -230,12 +279,13 @@ export default function OverviewTab() {
                       )}
                     </div>
                     <div className="px-2 py-2 flex items-center gap-2 border-l">
-                      {file.status !== "uploaded" && file.status !== "not_required" && (
+                      {/* Overdue / Pending: Upload + Mark N/R */}
+                      {(file.status === "overdue" || file.status === "pending") && (
                         <>
                           <Button
                             variant="outline"
                             size="sm"
-                            className="h-9 gap-1.5 flex-1"
+                            className="h-9 gap-1.5 flex-1 rounded-sm"
                             onClick={() => handleUpload(file)}
                           >
                             <Upload className="w-3.5 h-3.5" />
@@ -244,11 +294,55 @@ export default function OverviewTab() {
                           <Button
                             variant="outline"
                             size="sm"
-                            className="h-9 gap-1.5 flex-1"
+                            className="h-9 gap-1.5 flex-1 rounded-sm"
                             onClick={() => handleMarkNotRequired(file)}
                           >
                             <Ban className="w-3.5 h-3.5" />
                             Mark N/R
+                          </Button>
+                        </>
+                      )}
+                      {/* Uploaded: View + Download */}
+                      {file.status === "uploaded" && (
+                        <>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="h-9 gap-1.5 flex-1 text-xs text-muted-foreground rounded-sm"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                            View
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="h-9 gap-1.5 flex-1 text-xs text-muted-foreground rounded-sm"
+                          >
+                            <Download className="w-3.5 h-3.5" />
+                            Download
+                          </Button>
+                        </>
+                      )}
+                      {/* Not Required: Upload (disabled) + Mark Required */}
+                      {file.status === "not_required" && (
+                        <>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="h-9 gap-1.5 flex-1 rounded-sm"
+                            disabled
+                          >
+                            <Upload className="w-3.5 h-3.5" />
+                            Upload
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="h-9 gap-1.5 flex-1 rounded-sm"
+                            onClick={() => handleMarkRequired(file)}
+                          >
+                            <Check className="w-3.5 h-3.5" />
+                            Mark Required
                           </Button>
                         </>
                       )}
@@ -258,6 +352,38 @@ export default function OverviewTab() {
             </div>
           );
         })}
+
+        {/* Pagination */}
+        <div className="flex items-center justify-between px-4 py-4 border-t">
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-muted-foreground">Rows per page</span>
+            <Select value={String(rowsPerPage)} onValueChange={(v) => { setRowsPerPage(Number(v)); setCurrentPage(1); }}>
+              <SelectTrigger className="h-8 w-auto gap-2 text-xs rounded-sm">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {ROWS_PER_PAGE_OPTIONS.map((n) => (
+                  <SelectItem key={n} value={String(n)}>{n}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <span className="text-sm text-muted-foreground">Page {currentPage} of {totalPages}</span>
+          <div className="flex items-center gap-1">
+            <Button variant="outline" size="icon" className="w-8 h-8 rounded-sm" disabled={currentPage === 1} onClick={() => setCurrentPage(1)}>
+              <ChevronsLeft className="w-4 h-4" />
+            </Button>
+            <Button variant="outline" size="icon" className="w-8 h-8 rounded-sm" disabled={currentPage === 1} onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}>
+              <ChevronLeft className="w-4 h-4" />
+            </Button>
+            <Button variant="outline" size="icon" className="w-8 h-8 rounded-sm" disabled={currentPage === totalPages} onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}>
+              <ChevronRight className="w-4 h-4" />
+            </Button>
+            <Button variant="outline" size="icon" className="w-8 h-8 rounded-sm" disabled={currentPage === totalPages} onClick={() => setCurrentPage(totalPages)}>
+              <ChevronsRight className="w-4 h-4" />
+            </Button>
+          </div>
+        </div>
       </div>
 
       {/* Modals */}

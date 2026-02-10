@@ -10,6 +10,7 @@ export interface FileRecord {
   daysInfo: string;
   uploadDate?: string;
   uploadedBy?: string;
+  reason?: string;
 }
 
 export interface HistoryRecord {
