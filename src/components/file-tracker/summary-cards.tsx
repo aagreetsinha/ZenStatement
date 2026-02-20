@@ -43,7 +43,7 @@ export default function SummaryCards({
   onFilterChange,
 }: SummaryCardsProps) {
   return (
-    <div className="grid grid-cols-5 gap-4">
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
       {data.map((card) => {
         const Icon = ICON_MAP[card.iconName];
         const isActive = activeFilter === card.statusKey;
@@ -60,18 +60,18 @@ export default function SummaryCards({
             )}
           >
             <CardContent className="p-0">
-              <div className="flex items-center justify-between pt-5 px-5">
-                <span className="text-sm font-medium text-foreground">
+              <div className="flex items-center justify-between pt-3 px-3 sm:pt-5 sm:px-5">
+                <span className="text-xs sm:text-sm font-medium text-foreground truncate">
                   {card.label}
                 </span>
                 {Icon && (
-                  <Icon className="w-4 h-4 text-muted-foreground" />
+                  <Icon className="w-4 h-4 text-muted-foreground shrink-0" />
                 )}
               </div>
-              <div className="px-5 pb-5 pt-2">
+              <div className="px-3 pb-3 pt-1 sm:px-5 sm:pb-5 sm:pt-2">
                 <span
                   className={cn(
-                    "text-3xl font-semibold",
+                    "text-2xl sm:text-3xl font-semibold",
                     card.statusKey === "overdue" && "text-red-500",
                     card.statusKey === "missed" && "text-red-500"
                   )}

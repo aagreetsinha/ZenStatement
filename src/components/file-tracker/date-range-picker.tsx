@@ -85,10 +85,10 @@ export default function DateRangePicker() {
           </Button>
         </PopoverTrigger>
       </div>
-      <PopoverContent className="w-auto p-0" align="start">
-        <div className="flex">
+      <PopoverContent className="w-auto p-0 max-w-[95vw]" align="start">
+        <div className="flex flex-col sm:flex-row">
           {/* Preset Sidebar */}
-          <div className="flex flex-col gap-1 p-3 border-r min-w-[180px]">
+          <div className="flex flex-row sm:flex-col gap-1 p-3 border-b sm:border-b-0 sm:border-r sm:min-w-[180px] overflow-x-auto sm:overflow-x-visible">
             {PRESETS.map((preset) => (
               <button
                 key={preset.value}

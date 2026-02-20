@@ -21,9 +21,9 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.className} antialiased`}>
         <Sidebar />
-        <div className="ml-[220px] min-h-screen">
+        <div className="lg:ml-[220px] min-h-screen">
           <Topbar />
-          <main className="p-6">{children}</main>
+          <main className="p-4 sm:p-6">{children}</main>
         </div>
         <Toaster position="top-right" richColors />
       </body>

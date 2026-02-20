@@ -2,19 +2,19 @@ export const STATUS_CONFIG = {
   overdue: {
     label: "OVERDUE",
     textColor: "text-red-600",
-    bgColor: "bg-red-50",
+    bgColor: "bg-red-100",
     borderColor: "border-red-200",
   },
   pending: {
     label: "PENDING",
     textColor: "text-orange-600",
-    bgColor: "bg-orange-50",
+    bgColor: "bg-orange-100",
     borderColor: "border-orange-200",
   },
   uploaded: {
     label: "UPLOADED",
     textColor: "text-green-600",
-    bgColor: "bg-green-50",
+    bgColor: "bg-green-100",
     borderColor: "border-green-200",
   },
   not_required: {
@@ -29,17 +29,17 @@ export const HISTORY_STATUS_CONFIG = {
   late_upload: {
     label: "LATE UPLOAD",
     textColor: "text-orange-600",
-    bgColor: "bg-orange-50",
+    bgColor: "bg-orange-100",
   },
   uploaded: {
     label: "UPLOADED",
     textColor: "text-green-600",
-    bgColor: "bg-green-50",
+    bgColor: "bg-green-100",
   },
   missed: {
     label: "MISSED",
     textColor: "text-red-600",
-    bgColor: "bg-red-50",
+    bgColor: "bg-red-100",
   },
   not_required: {
     label: "NOT REQUIRED",

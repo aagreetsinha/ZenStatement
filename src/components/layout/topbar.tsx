@@ -4,20 +4,20 @@ import { Bell, ChevronDown, Store } from "lucide-react";
 
 export default function Topbar() {
   return (
-    <header className="sticky top-0 z-30 h-14 bg-white border-b border-border flex items-center justify-between px-6">
+    <header className="sticky top-0 z-30 h-14 bg-white border-b border-border flex items-center justify-between px-4 sm:px-6">
       {/* Left */}
-      <div className="flex items-center">
+      <div className="flex items-center pl-10 lg:pl-0">
         <span className="text-sm font-semibold text-foreground tracking-wide">
           MENSA BRANDS
         </span>
       </div>
 
       {/* Right */}
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-2 sm:gap-4">
         {/* Marketplace selector */}
-        <button className="flex items-center gap-1.5 px-2.5 py-1.5 bg-secondary rounded-md text-sm font-medium text-foreground hover:bg-secondary/80 transition-colors">
+        <button className="flex items-center gap-1.5 px-2.5 py-1.5 bg-secondary rounded-sm text-sm font-medium text-foreground hover:bg-secondary/80 transition-colors">
           <Store className="w-4 h-4" />
-          <span>Amazon</span>
+          <span className="hidden sm:inline">Amazon</span>
           <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />
         </button>
 

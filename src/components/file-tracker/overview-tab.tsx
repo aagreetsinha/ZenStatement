@@ -196,9 +196,10 @@ export default function OverviewTab() {
       <Separator />
 
       {/* Grouped File Table - no outer border */}
-      <div className="overflow-hidden">
+      <div className="overflow-x-auto">
+        <div className="min-w-[750px]">
         {/* Table Header */}
-        <div className="grid grid-cols-[1fr_150px_200px_280px] bg-secondary/50 border-b">
+        <div className="grid grid-cols-[1fr_130px_170px_250px] bg-secondary/50 border-b">
           <div className="px-4 py-3 flex items-center gap-1">
             <span className="text-sm font-medium text-muted-foreground">File Name</span>
             <ChevronsUpDown className="w-3.5 h-3.5 text-muted-foreground" />
@@ -211,7 +212,7 @@ export default function OverviewTab() {
             <span className="text-sm font-medium text-muted-foreground">Due date</span>
             <ChevronsUpDown className="w-3.5 h-3.5 text-muted-foreground" />
           </div>
-          <div className="px-4 py-3 flex items-center gap-1 border-l">
+          <div className="px-4 py-3 flex items-center gap-1 border-l sticky right-0 z-10 bg-muted">
             <span className="text-sm font-medium text-muted-foreground">Actions</span>
             <ChevronsUpDown className="w-3.5 h-3.5 text-muted-foreground" />
           </div>
@@ -255,7 +256,7 @@ export default function OverviewTab() {
                 groupFiles.map((file) => (
                   <div
                     key={file.id}
-                    className="grid grid-cols-[1fr_150px_200px_280px] border-b hover:bg-secondary/20 transition-colors"
+                    className="group grid grid-cols-[1fr_130px_170px_250px] border-b hover:bg-secondary/20 transition-colors"
                   >
                     <div className="px-4 py-3 pl-12 flex flex-col justify-center">
                       <span className="text-sm">{file.fileName}</span>
@@ -278,7 +279,7 @@ export default function OverviewTab() {
                         </>
                       )}
                     </div>
-                    <div className="px-2 py-2 flex items-center gap-2 border-l">
+                    <div className="px-2 py-2 flex items-center gap-2 border-l sticky right-0 z-10 bg-white group-hover:bg-secondary/20 transition-colors">
                       {/* Overdue / Pending: Upload + Mark N/R */}
                       {(file.status === "overdue" || file.status === "pending") && (
                         <>
@@ -354,7 +355,7 @@ export default function OverviewTab() {
         })}
 
         {/* Pagination */}
-        <div className="flex items-center justify-between px-4 py-4 border-t">
+        <div className="flex flex-col sm:flex-row items-center justify-between px-4 py-4 border-t gap-3">
           <div className="flex items-center gap-2">
             <span className="text-sm text-muted-foreground">Rows per page</span>
             <Select value={String(rowsPerPage)} onValueChange={(v) => { setRowsPerPage(Number(v)); setCurrentPage(1); }}>
@@ -383,6 +384,7 @@ export default function OverviewTab() {
               <ChevronsRight className="w-4 h-4" />
             </Button>
           </div>
+        </div>
         </div>
       </div>
 

@@ -94,7 +94,7 @@ export default function CustomizeAlertsSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="w-[400px] sm:w-[400px] flex flex-col p-0">
+      <SheetContent className="w-full sm:w-[400px] flex flex-col p-0">
         <SheetHeader className="px-6 pt-6 pb-0">
           <SheetTitle>Customize Alerts</SheetTitle>
         </SheetHeader>

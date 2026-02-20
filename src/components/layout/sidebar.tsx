@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -11,9 +12,11 @@ import {
   HelpCircle,
   LayoutDashboard,
   LogOut,
+  Menu,
   Settings,
   Upload,
   Users,
+  X,
 } from "lucide-react";
 
 const financialOverviewItems = [
@@ -31,11 +34,19 @@ const dataManagementItems = [
 ];
 
 export default function Sidebar() {
-  return (
-    <aside className="fixed left-0 top-0 h-screen w-[220px] bg-white border-r border-border flex flex-col z-40">
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const sidebarContent = (
+    <>
       {/* Logo */}
-      <div className="flex items-center gap-2 px-4 py-4">
+      <div className="flex items-center justify-between px-4 py-4">
         <Image src="/zen-logo-full.svg" alt="Zen Settlement" width={140} height={32} />
+        <button
+          className="lg:hidden p-1 rounded-sm hover:bg-secondary"
+          onClick={() => setMobileOpen(false)}
+        >
+          <X className="w-5 h-5 text-muted-foreground" />
+        </button>
       </div>
 
       {/* Navigation */}
@@ -97,6 +108,40 @@ export default function Sidebar() {
           Logout
         </Button>
       </div>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      {/* Mobile hamburger button */}
+      <button
+        className="lg:hidden fixed top-3 left-3 z-50 p-2 rounded-sm bg-white border shadow-sm"
+        onClick={() => setMobileOpen(true)}
+      >
+        <Menu className="w-5 h-5" />
+      </button>
+
+      {/* Mobile overlay */}
+      {mobileOpen && (
+        <div
+          className="lg:hidden fixed inset-0 bg-black/40 z-40"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
+
+      {/* Mobile sidebar */}
+      <aside
+        className={`lg:hidden fixed left-0 top-0 h-screen w-[260px] bg-white border-r border-border flex flex-col z-50 transition-transform duration-200 ${
+          mobileOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        {sidebarContent}
+      </aside>
+
+      {/* Desktop sidebar */}
+      <aside className="hidden lg:flex fixed left-0 top-0 h-screen w-[220px] bg-white border-r border-border flex-col z-40">
+        {sidebarContent}
+      </aside>
+    </>
   );
 }
